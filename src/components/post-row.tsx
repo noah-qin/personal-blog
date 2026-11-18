@@ -24,7 +24,7 @@ export function PostRow({ post }: { post: Post }) {
       {post.cover && (
         <Image
           src={post.cover}
-          alt={post.title}
+          alt=""
           width={128}
           height={128}
           className="hidden size-32 flex-none rounded-lg border border-border object-cover sm:block"
