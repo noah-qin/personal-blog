@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { currentTheme, watchTheme } from "@/lib/theme";
 
 export function Comments() {
   const ref = useRef<HTMLDivElement>(null);
@@ -23,7 +24,7 @@ export function Comments() {
       "reactions-enabled": "1",
       "emit-metadata": "0",
       "input-position": "top",
-      theme: document.documentElement.getAttribute("data-theme") ?? "light",
+      theme: currentTheme(),
       lang: "en",
       loading: "lazy",
     };
@@ -32,7 +33,19 @@ export function Comments() {
     }
     container.append(script);
 
-    return () => container.replaceChildren();
+    const unwatch = watchTheme(() => {
+      container
+        .querySelector<HTMLIFrameElement>("iframe.giscus-frame")
+        ?.contentWindow?.postMessage(
+          { giscus: { setConfig: { theme: currentTheme() } } },
+          "https://giscus.app",
+        );
+    });
+
+    return () => {
+      unwatch();
+      container.replaceChildren();
+    };
   }, []);
 
   return <div ref={ref} className="giscus" />;

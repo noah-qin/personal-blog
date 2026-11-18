@@ -1,20 +1,19 @@
 "use client";
 
-export function ThemeToggle() {
-  function toggle() {
-    const root = document.documentElement;
-    const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+import { useLayoutEffect } from "react";
+import { currentTheme, restoreTheme, setTheme } from "@/lib/theme";
 
-    function apply() {
-      localStorage.setItem("theme", next);
-      root.setAttribute("data-theme", next);
-      document
-        .querySelector<HTMLIFrameElement>("iframe.giscus-frame")
-        ?.contentWindow?.postMessage(
-          { giscus: { setConfig: { theme: next } } },
-          "https://giscus.app",
-        );
-    }
+export function ThemeToggle() {
+  // Re-apply after React's dev remount resets <head>, and follow changes made in other tabs.
+  useLayoutEffect(() => {
+    restoreTheme();
+    addEventListener("storage", restoreTheme);
+    return () => removeEventListener("storage", restoreTheme);
+  }, []);
+
+  function toggle() {
+    const next = currentTheme() === "dark" ? "light" : "dark";
+    const apply = () => setTheme(next);
 
     // Cross-fade the whole page, iframes included, instead of letting each element repaint on its own.
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) apply();
@@ -24,15 +23,16 @@ export function ThemeToggle() {
   return (
     <button
       type="button"
-      aria-label="Toggle theme"
       onClick={toggle}
       className="size-7 cursor-pointer text-2xl text-muted"
     >
-      <span aria-hidden="true" className="dark:hidden">
-        ☾
+      <span className="dark:hidden">
+        <span aria-hidden="true">☾</span>
+        <span className="sr-only">Switch to dark theme</span>
       </span>
-      <span aria-hidden="true" className="hidden dark:inline">
-        ☀
+      <span className="hidden dark:inline">
+        <span aria-hidden="true">☀</span>
+        <span className="sr-only">Switch to light theme</span>
       </span>
     </button>
   );

@@ -35,12 +35,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      data-theme="light"
       data-scroll-behavior="smooth"
-      suppressHydrationWarning
       className={`${geistSans.variable} ${geistMono.variable} scroll-smooth`}
     >
       <head>
+        <meta
+          name="color-scheme"
+          content="light dark"
+          suppressHydrationWarning
+        />
         {/* biome-ignore lint/security/noDangerouslySetInnerHtml: static theme script from the Next.js flash-prevention guide */}
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
