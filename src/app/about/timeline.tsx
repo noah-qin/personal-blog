@@ -111,6 +111,31 @@ const events = [
   },
 ];
 
+const months = [
+  "Jan",
+  "Feb",
+  "Mar",
+  "Apr",
+  "May",
+  "Jun",
+  "Jul",
+  "Aug",
+  "Sep",
+  "Oct",
+  "Nov",
+  "Dec",
+];
+
+/** "2026 (Sep 19)" → "2026-09-19"; ranges like "2026 (Sep–Oct)" have no single date. */
+function machineDate(label: string) {
+  const match = label.match(/^(\d{4})(?: \((\w{3})(?: (\d{1,2}))?\))?$/);
+  if (!match) return undefined;
+  const [, year, month, day] = match;
+  if (!month) return year;
+  const monthPart = `${year}-${String(months.indexOf(month) + 1).padStart(2, "0")}`;
+  return day ? `${monthPart}-${day.padStart(2, "0")}` : monthPart;
+}
+
 export function Timeline() {
   return (
     <div className="relative before:absolute before:inset-y-0 before:left-[19px] before:w-0.5 before:bg-border">
@@ -125,9 +150,18 @@ export function Timeline() {
           <div className="flex-1 rounded-xl border border-border bg-card p-4">
             <header className="flex flex-col justify-between gap-2.5 md:flex-row">
               <strong>{event.title}</strong>
-              <time className="font-mono text-xs text-primary">
-                {event.date}
-              </time>
+              {machineDate(event.date) ? (
+                <time
+                  dateTime={machineDate(event.date)}
+                  className="font-mono text-xs text-primary"
+                >
+                  {event.date}
+                </time>
+              ) : (
+                <span className="font-mono text-xs text-primary">
+                  {event.date}
+                </span>
+              )}
             </header>
             <p className="mt-2 text-sm/normal text-muted">{event.text}</p>
           </div>
