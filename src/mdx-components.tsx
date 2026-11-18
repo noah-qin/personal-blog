@@ -3,8 +3,12 @@ import Image, { type ImageProps } from "next/image";
 import { CodeBlock } from "@/components/code-block";
 
 const components: MDXComponents = {
-  h2: (props) => <h2 className="mt-12 mb-4 text-[27px] font-bold" {...props} />,
-  h3: (props) => <h3 className="mt-10 mb-3 text-[21px] font-bold" {...props} />,
+  h2: (props) => (
+    <h2 className="mt-12 mb-4 text-[1.6875rem] font-bold" {...props} />
+  ),
+  h3: (props) => (
+    <h3 className="mt-10 mb-3 text-[1.3125rem] font-bold" {...props} />
+  ),
   p: (props) => <p className="my-5" {...props} />,
   a: (props) => (
     <a className="text-link underline underline-offset-2" {...props} />

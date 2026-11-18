@@ -64,14 +64,14 @@ async function PostDetails({
         }}
       />
       <header className="mb-10 text-center">
-        <div className="flex justify-center gap-2 font-mono text-[13px] text-muted">
+        <div className="flex justify-center gap-2 font-mono text-[0.8125rem] text-muted">
           <time dateTime={post.publishDate}>
             {formatLongDate(post.publishDate)}
           </time>
           <span>•</span>
           <span>{post.readingTime}</span>
         </div>
-        <h1 className="my-4 text-[42px]/tight font-bold">{post.title}</h1>
+        <h1 className="my-4 text-[2.625rem]/tight font-bold">{post.title}</h1>
         <p className="text-lg/relaxed text-muted">{post.description}</p>
       </header>
       <div className="leading-[1.8] text-foreground/90">

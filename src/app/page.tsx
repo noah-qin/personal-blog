@@ -43,7 +43,7 @@ export default async function Page() {
       />
       <section className="grid items-center gap-12 pt-6 pb-15 md:grid-cols-2 md:pt-15 md:pb-20">
         <div className="order-2 md:order-1">
-          <h1 className="mb-6 text-5xl/[1.05] font-bold tracking-[-0.04em] md:text-[56px]">
+          <h1 className="mb-6 text-5xl/[1.05] font-bold tracking-[-0.04em] md:text-[3.5rem]">
             Hi, I&apos;m{" "}
             <span className="bg-linear-to-r from-indigo-500 to-purple-600 bg-clip-text text-transparent">
               Noah Qin
@@ -85,7 +85,7 @@ export default async function Page() {
       </section>
 
       <section className="mb-20">
-        <p className="text-[13px] font-bold tracking-widest text-muted uppercase">
+        <p className="text-[0.8125rem] font-bold tracking-widest text-muted uppercase">
           Technologies I work with
         </p>
         <div className="mt-4 flex flex-wrap gap-7 text-xl font-bold opacity-80">

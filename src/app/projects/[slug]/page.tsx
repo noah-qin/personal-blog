@@ -52,7 +52,9 @@ async function ProjectDetails({
     <article className="mx-auto max-w-2xl">
       <header className="mb-10 text-center">
         <ProjectBadges project={project} className="justify-center" />
-        <h1 className="my-4 text-[42px]/tight font-bold">{project.title}</h1>
+        <h1 className="my-4 text-[2.625rem]/tight font-bold">
+          {project.title}
+        </h1>
         <p className="text-lg/relaxed text-muted">{project.description}</p>
         <div className="mt-4 flex flex-wrap justify-center gap-2.5">
           {project.tags.map((tag) => (
