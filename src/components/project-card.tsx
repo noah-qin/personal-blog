@@ -35,7 +35,7 @@ export function ProjectBadges({
 
 export function ProjectCard({ project }: { project: Project }) {
   return (
-    <article className="relative flex flex-col gap-3 overflow-hidden rounded-2xl border border-border bg-card p-6 backdrop-blur-lg transition duration-250 hover:-translate-y-1 hover:border-primary hover:shadow-xl">
+    <article className="relative flex flex-col gap-3 overflow-hidden rounded-2xl border border-border bg-card p-6 backdrop-blur-lg transition duration-250 motion-safe:hover:-translate-y-1 hover:border-primary hover:shadow-xl">
       <Link
         href={`/projects/${project.slug}`}
         prefetch={true}
