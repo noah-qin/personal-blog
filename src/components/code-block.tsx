@@ -4,12 +4,18 @@ import { type ComponentProps, useRef, useState } from "react";
 
 export function CodeBlock(props: ComponentProps<"pre">) {
   const ref = useRef<HTMLPreElement>(null);
-  const [copied, setCopied] = useState(false);
+  const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  const [status, setStatus] = useState("");
 
   async function copy() {
-    await navigator.clipboard.writeText(ref.current?.innerText ?? "");
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+    clearTimeout(timer.current);
+    try {
+      await navigator.clipboard.writeText(ref.current?.innerText ?? "");
+      setStatus("Copied");
+    } catch {
+      setStatus("Copy failed");
+    }
+    timer.current = setTimeout(() => setStatus(""), 2000);
   }
 
   return (
@@ -19,14 +25,18 @@ export function CodeBlock(props: ComponentProps<"pre">) {
         {...props}
         className="overflow-auto rounded-xl bg-zinc-900 p-5 font-mono text-sm text-zinc-200"
       />
-      <button
-        type="button"
-        aria-label="Copy code"
-        onClick={copy}
-        className="absolute top-2 right-2 cursor-pointer rounded-md bg-zinc-800 px-2 py-1.5 text-xs text-zinc-300"
-      >
-        {copied ? "Copied" : "Copy"}
-      </button>
+      <div className="absolute top-2 right-2 flex items-center gap-2 text-xs">
+        {/* Visible feedback and live region in one; outside the button so it is announced. */}
+        <output className="text-zinc-300">{status}</output>
+        <button
+          type="button"
+          aria-label="Copy code"
+          onClick={copy}
+          className="cursor-pointer rounded-md bg-zinc-800 px-2 py-1.5 text-zinc-300"
+        >
+          Copy
+        </button>
+      </div>
     </div>
   );
 }
