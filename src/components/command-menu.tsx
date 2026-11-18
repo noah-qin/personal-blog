@@ -3,10 +3,12 @@
 import { useRouter } from "next/navigation";
 import {
   createContext,
+  type MouseEvent,
   type ReactNode,
   use,
   useEffect,
   useEffectEvent,
+  useId,
   useRef,
   useState,
 } from "react";
@@ -40,11 +42,30 @@ const groups: { heading: string; commands: Command[] }[] = [
 
 const CommandMenuContext = createContext<() => void>(() => {});
 
+function lightDismissFallback(event: MouseEvent<HTMLDialogElement>) {
+  const dialog = event.currentTarget;
+  if ("closedBy" in HTMLDialogElement.prototype || event.target !== dialog) {
+    return;
+  }
+  // The dialog's own padding also targets the dialog, so only close for clicks outside its box.
+  const rect = dialog.getBoundingClientRect();
+  const inside =
+    rect.top <= event.clientY &&
+    event.clientY <= rect.bottom &&
+    rect.left <= event.clientX &&
+    event.clientX <= rect.right;
+  if (!inside) dialog.close();
+}
+
 export function CommandMenuProvider({ children }: { children: ReactNode }) {
   const router = useRouter();
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [query, setQuery] = useState("");
   const [active, setActive] = useState(0);
+  const id = useId();
+  const inputId = `${id}-input`;
+  const listboxId = `${id}-listbox`;
+  const optionId = (index: number) => `${id}-option-${index}`;
 
   const results = groups
     .map((group) => ({
@@ -103,18 +124,30 @@ export function CommandMenuProvider({ children }: { children: ReactNode }) {
       >
         ⌕
       </button>
-      {/* biome-ignore lint/a11y/useKeyWithClickEvents: backdrop click mirrors Escape, which dialog handles natively */}
+      {/* closedby="any" closes on backdrop clicks and Escape; the click handler is the fallback for browsers without it. */}
+      {/* biome-ignore lint/a11y/useKeyWithClickEvents: pointer-only light dismiss fallback; Escape is native */}
       <dialog
         ref={dialogRef}
+        closedby="any"
         aria-label="Global command menu"
-        onClick={(event) => {
-          if (event.target === event.currentTarget) event.currentTarget.close();
-        }}
+        onClick={lightDismissFallback}
         className="m-auto w-[min(640px,calc(100%-32px))] rounded-xl border border-border bg-card p-2 text-foreground shadow-2xl backdrop-blur-xl backdrop:bg-black/35"
       >
         <div className="flex items-center gap-2.5 border-b border-border px-3 pt-1.5 pb-2.5">
           <span aria-hidden="true">⌕</span>
+          <label htmlFor={inputId} className="sr-only">
+            Search commands
+          </label>
+          {/* Focus stays in the input; aria-activedescendant tells assistive tech which option is active. */}
           <input
+            id={inputId}
+            role="combobox"
+            aria-expanded="true"
+            aria-controls={listboxId}
+            aria-autocomplete="list"
+            aria-activedescendant={
+              visible[active] ? optionId(active) : undefined
+            }
             value={query}
             onChange={(event) => {
               setQuery(event.target.value);
@@ -126,17 +159,28 @@ export function CommandMenuProvider({ children }: { children: ReactNode }) {
             className="h-10 w-full bg-transparent outline-none"
           />
         </div>
-        <div role="listbox" className="max-h-100 overflow-auto p-2">
+        <div
+          id={listboxId}
+          role="listbox"
+          aria-label="Commands"
+          className="max-h-100 overflow-auto p-2"
+        >
           {results.map((group) => (
-            <div key={group.heading}>
-              <p className="mx-2 my-1.5 py-1 text-xs text-muted">
+            // biome-ignore lint/a11y/useSemanticElements: a listbox only allows option groups with role="group", not <fieldset>
+            <div key={group.heading} role="group" aria-label={group.heading}>
+              <p
+                aria-hidden="true"
+                className="mx-2 my-1.5 py-1 text-xs text-muted"
+              >
                 {group.heading}
               </p>
               {group.commands.map((command) => (
                 <button
                   key={command.href}
+                  id={optionId(visible.indexOf(command))}
                   type="button"
                   role="option"
+                  tabIndex={-1}
                   aria-selected={visible[active] === command}
                   onClick={() => run(command)}
                   onMouseEnter={() => setActive(visible.indexOf(command))}
