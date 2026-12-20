@@ -1,0 +1,69 @@
+export const metadata = {
+  title: "Why I Built a Mac Terminal in Swift",
+  description: "I wrote my own terminal parser. That’s how I ended up with a test that fails if a single cell takes up more than 16 bytes.",
+  publishDate: "2026-12-21",
+  tags: ["Swift", "macOS", "Corta"],
+  projects: ["corta"],
+};
+
+When I started [Corta](https://github.com/noah-qin/Corta) in September, I made two decisions on the first day. It would run only on macOS, and I’d write the terminal core in Swift too.
+
+I’d built a few SwiftUI apps by then. I had a decent idea of what I could put in a window and how to get it to talk to the rest of the Mac. I was curious how much further down I could go.
+
+Say I kick off a build and tens of thousands of lines of logs fly by. What would happen if I used Swift for the whole thing, from reading those bytes and parsing escape sequences to keeping track of the screen and its history, all the way to drawing the text?
+
+Sticking to the Mac made some decisions easy. AppKit could handle windows and keyboard events, Core Text could pick glyphs and fall back to other fonts, and I could draw with Metal. I could use those APIs directly.
+
+Writing the core myself made a lot of other decisions mine.
+
+## How many lines did I just copy?
+
+Make a terminal window narrow enough and a long command will take up three lines. Select it, copy it, and paste it into a text editor. You’d expect to get one line back.
+
+If a program actually printed three lines, you’d expect to get three.
+
+Those two cases can look identical on screen. By the time you press ⌘C, it’s too late to guess.
+
+Corta keeps track of which rows continue a line that wrapped at the edge of the window. Copying needs that information. So does searching for a word that straddles two rows. And when you make the window wider again, the terminal needs to know which pieces it can put back together.
+
+I wanted the parser, the grid, and the selection logic in one Swift package. When I change how a row is stored, I can follow the same types through copying, search, and resizing, then test all three. I also get to skip the work of passing that data back and forth between languages.
+
+Of course, when a full-screen program puts the cursor somewhere bizarre, I’m the one who has to work out exactly what it sent and where my parser got confused.
+
+## The price of one more byte
+
+There’s a test in [CellTests.swift](https://github.com/noah-qin/Corta/blob/main/CortaTerminal/Tests/CortaTerminalTests/CellTests.swift) that checks two numbers. One is the size of a cell. The other is its stride, the distance in bytes from the start of one cell in an array to the start of the next.
+
+Both have to be **16**.
+
+Imagine a terminal 120 columns wide with 100,000 lines of history. If every row were full, that would be 12 million cells. An extra byte per cell would cost about 12 MB. Depending on alignment, adding a tiny field to a Swift struct can cost quite a bit more than that.
+
+The compiler will happily let me add another property the next time I’m working on a feature. I want the test to make me do the arithmetic first.
+
+An ordinary character fits right in the cell. For a character made up of several Unicode scalars, like some family emoji, I keep the sequence in a separate table and store an index in the cell. I can also skip storing all that blank space to the right of a short line.
+
+The full grid is a handy way to price a field. Real scrollback has rows of different lengths and uses compression. I’ve put the [actual measurements](https://github.com/noah-qin/Corta/blob/main/docs/PERFORMANCE.md) in the repo.
+
+## Running a terminal without a window
+
+AppKit handles menus, windows, and split panes on the main thread. Give that thread a few megabytes of logs to parse and you’ll feel it when you try to drag a window.
+
+The core lives in [CortaTerminal](https://github.com/noah-qin/Corta/tree/main/CortaTerminal), an independent Swift package with no third-party dependencies. I can run its tests and benchmarks on their own. With every window closed, I can feed it a recording of a session and check which cell the last character landed in.
+
+When the app is running, reading output and drawing frames happen at different speeds. If a program prints several thousand lines in a burst, the core has to process every one. On the next display refresh, the renderer takes the current screen, handles the fonts and glyphs with Core Text, and draws it with Metal 4. It can skip the intermediate frames.
+
+That matters to the program on the other end, too. If the terminal spends too long drawing a frame to read new output, the buffer can fill up. Then the program writing the logs has to wait. I’d hate to slow down a training run because the window showing its progress was too busy drawing the progress bar.
+
+## The thread I deleted in October
+
+For a while, Corta had an experimental renderer with a separate thread for each window.
+
+I thought moving that work off the main thread might even save power. In the measurements, frame times improved in some cases and got worse in others. I couldn’t establish a power saving. Meanwhile, keeping both paths working meant handling fonts, cursors, and frame updates in two places.
+
+On October 14, I deleted the experiment. [The decision is still in the repo.](https://github.com/noah-qin/Corta/blob/main/docs/DECISIONS.md#d04--the-terminal-core-is-not-mainactor)
+
+In September I’d been worried about whether a Swift core could keep up. Three months in, I spend most of my time on much smaller questions. What belongs in a cell? Which rows need redrawing? When can I leave the main thread alone?
+
+The next time I want to try a different renderer, I can keep the core, replay the same log, and compare.
+
+[Download Corta](https://github.com/noah-qin/Corta/releases/latest) · [Watch the demo](https://corta.noahqin.dev/en/#demo) · [Design notes](https://github.com/noah-qin/Corta/blob/main/docs/DECISIONS.md)

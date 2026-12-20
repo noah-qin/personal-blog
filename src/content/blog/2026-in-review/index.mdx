@@ -1,0 +1,73 @@
+export const metadata = {
+  title: "Rereading My New Year’s Post at the End of 2026",
+  description: "At 12:43 a.m. on January 1, I made a list of three things I was doing wrong. I’d like to dispute one of them.",
+  publishDate: "2026-12-31",
+  tags: ["Year in Review", "Personal"],
+  projects: ["corta", "relive"],
+};
+
+One thing [my first post of 2026](/blog/2026-new-year) has going for it is that it’s short. I just read it again. It took two minutes.
+
+At 12:43 a.m. on New Year’s Day, I was pretty unhappy with myself. Lazy, bad at planning, impatient. I wrote about lying in bed at night with a head full of ideas and waking up the next morning without doing anything about them.
+
+The first two still make me a little uncomfortable. On the third, I think I’ve made some progress.
+
+## 33 releases
+
+In early September I started writing Corta, a native Mac terminal. I wanted to find out how far I could get with Swift if I wrote the terminal core myself.
+
+By December 19, I’d shipped 33 releases.
+
+It’s a slightly embarrassing number when you consider how many of those releases exist because I got something wrong in the previous one.
+
+A user recently [sent a screenshot](https://github.com/noah-qin/Corta/issues/697) of a terminal prompt made of colored blocks. There was a sliver of daylight between two blocks that should have touched. Change the font, the size, or the display scaling, and it might disappear.
+
+At that particular combination of font size and display scaling, a cell was 15 pixels wide. The ink of the separator was 16.64 pixels wide. The renderer tried to squeeze the whole glyph into the cell, including the space around it. What started out too wide ended up just short of the edge.
+
+It turns out I have quite a bit of patience for tracking down 1.64 pixels. Especially when I know someone will open the terminal on their own Mac and look again.
+
+## March and May
+
+In March, CurveStudio didn’t make it into the Swift Student Challenge.
+
+You could drag a parameter to change a curve and play with derivatives and Riemann sums. I thought it was pretty cool. Then, while [writing about the result](/blog/ssc-reflection), I pictured myself sitting down to do my math homework with both Desmos and CurveStudio available.
+
+I’d open Desmos.
+
+That bothered me more than the rejection. Ten minutes spent thinking about that before I started coding might have sent me in a completely different direction.
+
+In May, my first paper was rejected too. That’s one project I’d still like to go back to. In one experiment a very simple color adjustment scored a little lower on average, but its scores also varied less across sets of images. I’d like to know how much of that difference survives on images I never saw while choosing the settings.
+
+## The part I keep leaving out
+
+In January I went from Bronze to Platinum in USACO. In June I earned a team silver in BirdCLEF+ and a solo bronze in the NVIDIA Nemotron Model Reasoning Challenge.
+
+I’m applying to US colleges at the moment. I’ve written some version of those two sentences a lot lately.
+
+Here’s something I haven’t found room for. In BirdCLEF, we had to recognize animal sounds in field recordings. A bird might call for a fraction of a second, and we had to give a score for a whole five-second window. Average everything over those five seconds and you can wash out the one sound you’re listening for.
+
+I helped with extra training for the sound event detectors and adjusted how much weight each model got in the ensemble. At submission time, the whole thing had to finish on a CPU within 90 minutes. When someone used to tell me a model was big, I’d wonder how many GPUs it took to train. That month I kept wondering how many minutes we had left.
+
+## Getting paid for the first time
+
+[The first time someone paid me to write code](/blog/freelancing-reflection), I was thrilled. On one project, I was more than halfway through when I realized the client and I had understood a few details differently. We agreed on the big picture. The bits I had to take apart and redo were things I thought we’d settled.
+
+Now I try to build a small piece early and put it in front of the other person. It’s much easier to point out what’s wrong with something you can click on than to work out what two people meant when they both typed “Got it.”
+
+In May, I joined [Cobay](/projects/cobay) and started organizing meetups and working on the website. Running an event is much harder for me than building the page for it. Say I want to introduce two people who both make AI products. Once I’ve said “You both make AI products,” what’s my next sentence?
+
+## December
+
+I archived Vex and MoleUI this year and took NightGuard and IronSets off the App Store. Last year I stayed up until two in the morning debugging the notification that was supposed to tell me to go to bed at eleven. I’m keeping [that post](/blog/building-nightguard).
+
+The app I put on the store in December was [Relive Annals](https://apps.apple.com/us/app/relive-annals/id6834366690). I used it to look through the last few years of photos.
+
+For this post I could look up exactly when I entered a contest, submitted a paper, or shipped a release. GitHub could even tell me the minute I made a commit. In my camera roll there are plenty of photos where the timestamp tells me absolutely nothing about why I took them.
+
+Sometimes I only have to go back two photos to remember.
+
+At the end of that January post, I said I wanted to act on my ideas this year. I think the person who wrote it would have appreciated a short answer.
+
+I did. I finished a few. I left a few unfinished. Some of the problems I wrote down in September, I was still fixing in December.
+
+First on the list for next year is finishing my college applications. And if I write a post on New Year’s Day, I’ll try to do it during daylight hours.

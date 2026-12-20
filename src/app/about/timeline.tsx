@@ -1,172 +1,332 @@
-const events = [
+import Link from "next/link";
+import type { ReactNode } from "react";
+
+type Event = {
+  id?: string;
+  date: string;
+  label: string;
+  text: ReactNode;
+  end?: string;
+};
+
+const years: { year: string; events: Event[] }[] = [
   {
-    date: "2026 (Sep 19)",
-    title: "Grok Bot Meetup Beijing",
-    text: "Saw AI agents split work into roles like a small think tank, and reflected on where human judgment still fits.",
+    year: "2026",
+    events: [
+      {
+        date: "2026-12-19",
+        label: "Dec 19",
+        text: (
+          <>
+            Shipped{" "}
+            <a href="https://github.com/noah-qin/Corta/releases/tag/v1.9.2">
+              Corta 1.9.2
+            </a>{" "}
+            with fixes for misaligned icons and gaps between colors in Starship
+            prompts.
+          </>
+        ),
+      },
+      {
+        date: "2026-12",
+        label: "Dec",
+        text: (
+          <>
+            <a href="https://apps.apple.com/us/app/relive-annals/id6834366690">
+              Relive Annals
+            </a>{" "}
+            launched on the App Store. Version 1.1 improved how it handles
+            return visits and trips across time zones.
+          </>
+        ),
+      },
+      {
+        date: "2026-11-01",
+        label: "Nov 1",
+        text: (
+          <>
+            <a href="https://github.com/Homebrew/BrewUI/pull/293">
+              Homebrew/BrewUI merged my changes
+            </a>{" "}
+            to third-party upgrades, window sizing, and issue reporting.
+          </>
+        ),
+      },
+      {
+        date: "2026-10",
+        label: "Oct",
+        text: (
+          <>
+            The first person to report a bug in Corta’s public repository{" "}
+            <a href="https://github.com/noah-qin/Corta/issues/165#issuecomment-5967735286">
+              confirmed the fix
+            </a>{" "}
+            for a stray line after clearing the screen. They also suggested a{" "}
+            <a href="https://github.com/noah-qin/Corta/issues/211">
+              persistent input source indicator
+            </a>
+            .
+          </>
+        ),
+      },
+      {
+        date: "2026-09-19",
+        label: "Sep 19",
+        text: (
+          <>
+            Watched several AI assistants divide up a task at the{" "}
+            <Link href="/blog/grok-bot-meetup-beijing">
+              Grok Bot Meetup in Beijing
+            </Link>
+            .
+          </>
+        ),
+      },
+      {
+        date: "2026-09",
+        label: "Sep",
+        text: (
+          <>
+            Started <Link href="/projects/corta">Corta</Link> and shipped the
+            first public release with a Swift terminal core, AppKit windows, and
+            a Metal renderer.
+          </>
+        ),
+      },
+      {
+        date: "2026-07",
+        end: "2026-08",
+        label: "Jul–Aug",
+        text: (
+          <>
+            Started <Link href="/projects/avyli">Avyli</Link> to see how well
+            one voice note could be split into events and reminders.
+          </>
+        ),
+      },
+      {
+        date: "2026-07-04",
+        label: "Jul 4",
+        text: (
+          <>
+            Spent a day building alongside local developers at{" "}
+            <Link href="/blog/cafe-cursor-beijing">Cafe Cursor Beijing</Link>.
+          </>
+        ),
+      },
+      {
+        date: "2026-06-23",
+        label: "Jun 23",
+        text: (
+          <>
+            Went to{" "}
+            <Link href="/blog/aws-summit-china-2026">AWS Summit China</Link> in
+            Shanghai and wrote about how a customer service demo handled
+            different kinds of data.
+          </>
+        ),
+      },
+      {
+        date: "2026-06-16",
+        label: "Jun 16",
+        text: (
+          <>
+            Earned a solo bronze in the{" "}
+            <Link href="/projects/kaggle-competitions">
+              NVIDIA Nemotron Model Reasoning Challenge
+            </Link>
+            , placing 402nd out of 4,182 teams.
+          </>
+        ),
+      },
+      {
+        date: "2026-06-04",
+        label: "Jun 4",
+        text: (
+          <>
+            Our <Link href="/projects/kaggle-competitions">BirdCLEF+ 2026</Link>{" "}
+            team placed 151st out of 4,084 and won silver. I did additional
+            training on the sound event detectors and tuned ensemble weights.
+          </>
+        ),
+      },
+      {
+        date: "2026-05-20",
+        label: "May 20",
+        text: (
+          <>
+            Joined <Link href="/blog/why-i-co-founded-cobay">Cobay</Link> as a
+            co-founder to organize meetups and work on the product.
+          </>
+        ),
+      },
+      {
+        date: "2026-05",
+        label: "May",
+        text: "Heard back from EUSIPCO 2026. My paper wasn’t accepted.",
+      },
+      {
+        date: "2026-03-28",
+        label: "Mar 28",
+        text: (
+          <>
+            <Link href="/projects/curve-studio">CurveStudio</Link> wasn’t
+            selected for the Swift Student Challenge. I{" "}
+            <Link href="/blog/ssc-reflection">wrote about what I’d change</Link>
+            .
+          </>
+        ),
+      },
+      {
+        id: "freelance",
+        date: "2026-03",
+        label: "Mar",
+        text: (
+          <>
+            Started taking on{" "}
+            <Link href="/blog/freelancing-reflection">
+              paid software projects
+            </Link>
+            .
+          </>
+        ),
+      },
+      {
+        date: "2026-03",
+        label: "Mar",
+        text: (
+          <>
+            Built <Link href="/projects/moleui">MoleUI</Link>, an unofficial
+            SwiftUI interface for Mole, and contributed to{" "}
+            <a href="https://github.com/tw93/Mole/pull/529">Mole itself</a>.
+            MoleUI is now archived.
+          </>
+        ),
+      },
+      {
+        date: "2026-02",
+        end: "2026-05",
+        label: "Feb–May",
+        text: (
+          <>
+            Built <Link href="/projects/vex">Vex</Link>, a version manager in
+            Rust. The last release was v1.7.0. The project is now archived.
+          </>
+        ),
+      },
+      {
+        date: "2026-02",
+        label: "Feb",
+        text: (
+          <>
+            Submitted <Link href="/projects/iron-sets">IronSets</Link>, a
+            workout log for iPhone and Apple Watch. I’ve since removed it from
+            the App Store.
+          </>
+        ),
+      },
+      {
+        date: "2026-02-03",
+        label: "Feb 3",
+        text: (
+          <>
+            Submitted my first paper to EUSIPCO 2026, on{" "}
+            <Link href="/projects/rethinking-data-augmentation">
+              data augmentation for small training sets
+            </Link>
+            .
+          </>
+        ),
+      },
+      {
+        date: "2026-01",
+        label: "Jan",
+        text: (
+          <>
+            Advanced from Bronze to{" "}
+            <Link href="/blog/usaco-achievement">USACO Platinum</Link> in a
+            single contest window.
+          </>
+        ),
+      },
+    ],
   },
   {
-    date: "2026 (Sep–Oct)",
-    title: "Corta — macOS Terminal",
-    text: "Built a native macOS terminal in Swift with Metal 4 rendering, native CJK input, and SSH/SFTP. 15 releases in 7 weeks.",
+    year: "2025",
+    events: [
+      {
+        date: "2025-11",
+        label: "Nov",
+        text: (
+          <>
+            Released <Link href="/blog/building-nightguard">NightGuard</Link>,
+            an iPhone app for bedtime routines. It passed 50 downloads in its
+            first month. I’ve since taken it off the App Store.
+          </>
+        ),
+      },
+      {
+        date: "2025-10-10",
+        label: "Oct 10",
+        text: (
+          <>
+            Attended the{" "}
+            <Link href="/blog/vivo-dev-conf">vivo Developer Conference</Link>.
+          </>
+        ),
+      },
+      {
+        date: "2025",
+        label: "2025",
+        text: "Started studying how data augmentation affects image classification with small samples.",
+      },
+    ],
   },
   {
-    date: "2026 (Jul–Aug)",
-    title: "Avyli",
-    text: "Started building a voice-first personal assistant for iOS that breaks high-friction tasks into a first step you can start right away.",
-  },
-  {
-    date: "2026 (Jul 4)",
-    title: "Cafe Cursor Beijing",
-    text: "Joined local developers for a day of building and exchanged perspectives on AI, current projects, and the changing development workflow.",
-  },
-  {
-    date: "2026 (Jun 23)",
-    title: "AWS Summit China",
-    text: "Attended the Shanghai summit and explored production AI infrastructure, including Snowflake's multimodal customer-service data workflows.",
-  },
-  {
-    date: "2026 (Jun 16)",
-    title: "Kaggle Bronze — NVIDIA Nemotron",
-    text: "Placed 402nd of 4,182 teams solo in the NVIDIA Nemotron Model Reasoning Challenge by fine-tuning a LoRA adapter for structured reasoning.",
-  },
-  {
-    date: "2026 (Jun 4)",
-    title: "Kaggle Silver — BirdCLEF+ 2026",
-    text: "Placed 151st of 4,084 teams with my team, recognizing wildlife sounds in Pantanal field recordings under a CPU-only inference limit.",
-  },
-  {
-    date: "2026 (May 20)",
-    title: "Co-Founded Cobay",
-    text: "Started an AI builder community focused on local founder meetups. Leading offline event organization and the website and product engineering.",
-  },
-  {
-    date: "2026 (May)",
-    title: "EUSIPCO 2026 Result",
-    text: "The data augmentation paper was not accepted. The review outcome became a checkpoint for improving the methodology and experimental validation.",
-  },
-  {
-    date: "2026 (Mar 28)",
-    title: "SSC 2026 Result",
-    text: "CurveStudio was not selected for the Swift Student Challenge. Reflected on problem selection vs. execution — wrote about the experience.",
-  },
-  {
-    date: "2026 (Mar)",
-    title: "Freelance Development",
-    text: "Started taking freelance development commissions. First experience having clients pay for my code — learned about communication and delivery.",
-  },
-  {
-    date: "2026 (Mar)",
-    title: "MoleUI",
-    text: "Built a native macOS GUI for tw93/Mole (a system cleaning CLI tool) using SwiftUI. Contributing to open source.",
-  },
-  {
-    date: "2026 (Feb–Apr)",
-    title: "Vex — Version Manager",
-    text: "Built a multi-language version manager for macOS in Rust. 19 releases in 6 weeks, supporting Node.js, Go, Java, Rust, and Python.",
-  },
-  {
-    date: "2026 (Feb)",
-    title: "EUSIPCO Submission",
-    text: "Submitted paper 'Rethinking Data Augmentation for Small-Sample Learning' to EUSIPCO 2026. (Paper ID: 1089)",
-  },
-  {
-    date: "2026 (Jan)",
-    title: "USACO Platinum",
-    text: "Advanced from Bronze to Platinum division in a single contest window during the January competition.",
-  },
-  {
-    date: "2025 (Nov)",
-    title: "NightGuard Launch",
-    text: "Released independent iOS app to the App Store. Achieved 50+ downloads in the first month.",
-  },
-  {
-    date: "2025",
-    title: "Vivo Developer Conf",
-    text: "Attended the Vivo Developer Conference to explore industry trends and network with mobile engineers.",
-  },
-  {
-    date: "2025",
-    title: "Rethinking Augmentation",
-    text: "Initiated research on Rethinking Data Augmentation, laying the foundation for the EUSIPCO submission.",
-  },
-  {
-    date: "2024",
-    title: "Enterprise Data Solution",
-    text: "Developed a Python crawler and data analysis system to automate business intelligence for my family's business.",
-  },
-  {
-    date: "2023",
-    title: "Jinpeng Sci-Tech Forum",
-    text: "Competed in the Beijing Jinpeng Science & Technology Forum with an advanced Arduino engineering project.",
-  },
-  {
-    date: "2021",
-    title: "Robotics Competition",
-    text: "Participated in the Beijing Middle School Arduino Robot Competition. Early exploration of hardware-software integration.",
-  },
-  {
-    date: "2018",
-    title: "Hello, World",
-    text: "Wrote my very first line of Python code. The journey into computer science began.",
+    year: "Earlier",
+    events: [
+      {
+        date: "2024",
+        label: "2024",
+        text: "Wrote a Python tool to collect and organize data for my family’s business.",
+      },
+      {
+        date: "2023",
+        label: "2023",
+        text: "Presented an Arduino project at the Beijing Jinpeng Science and Technology Forum.",
+      },
+      {
+        date: "2021",
+        label: "2021",
+        text: "Entered an Arduino robotics competition for middle school students in Beijing.",
+      },
+      { date: "2018", label: "2018", text: "Wrote my first line of Python." },
+    ],
   },
 ];
-
-const months = [
-  "Jan",
-  "Feb",
-  "Mar",
-  "Apr",
-  "May",
-  "Jun",
-  "Jul",
-  "Aug",
-  "Sep",
-  "Oct",
-  "Nov",
-  "Dec",
-];
-
-/** "2026 (Sep 19)" → "2026-09-19"; ranges like "2026 (Sep–Oct)" have no single date. */
-function machineDate(label: string) {
-  const match = label.match(/^(\d{4})(?: \((\w{3})(?: (\d{1,2}))?\))?$/);
-  if (!match) return undefined;
-  const [, year, month, day] = match;
-  if (!month) return year;
-  const monthPart = `${year}-${String(months.indexOf(month) + 1).padStart(2, "0")}`;
-  return day ? `${monthPart}-${day.padStart(2, "0")}` : monthPart;
-}
 
 export function Timeline() {
-  return (
-    <div className="relative before:absolute before:inset-y-0 before:left-[19px] before:w-0.5 before:bg-border">
-      {events.map((event) => (
-        <article
-          key={`${event.date}-${event.title}`}
-          className="relative my-6 flex gap-5"
-        >
-          <span className="z-10 grid size-10 flex-none place-items-center rounded-full border border-border bg-background">
-            ○
-          </span>
-          <div className="flex-1 rounded-xl border border-border bg-card p-4">
-            <header className="flex flex-col justify-between gap-2.5 md:flex-row">
-              <strong>{event.title}</strong>
-              {machineDate(event.date) ? (
-                <time
-                  dateTime={machineDate(event.date)}
-                  className="font-mono text-xs text-primary"
-                >
-                  {event.date}
-                </time>
-              ) : (
-                <span className="font-mono text-xs text-primary">
-                  {event.date}
-                </span>
+  return years.map(({ year, events }) => (
+    <div key={year} className="mt-8">
+      <h3 className="mb-4 text-xl font-bold">{year}</h3>
+      <ol className="ml-1.5 space-y-5 border-l border-border">
+        {events.map(({ id, date, label, text, end }) => (
+          <li
+            key={id ?? date + label}
+            className="relative grid gap-1 pl-5 before:absolute before:top-2 before:-left-[4.5px] before:size-2 before:rounded-full before:bg-link sm:grid-cols-[5.5rem_1fr]"
+          >
+            <span className="font-mono text-sm leading-6 text-muted">
+              <time dateTime={date}>{label.split("–")[0]}</time>
+              {end && (
+                <>
+                  –<time dateTime={end}>{label.split("–")[1]}</time>
+                </>
               )}
-            </header>
-            <p className="mt-2 text-sm/normal text-muted">{event.text}</p>
-          </div>
-        </article>
-      ))}
+            </span>
+            <div className="text-[0.9375rem]/relaxed">{text}</div>
+          </li>
+        ))}
+      </ol>
     </div>
-  );
+  ));
 }

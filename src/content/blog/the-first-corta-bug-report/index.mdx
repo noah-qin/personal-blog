@@ -1,0 +1,69 @@
+export const metadata = {
+  title: "The First Person to Report a Bug in Corta",
+  description: "All it took to reproduce the bug was typing clear. My first reply missed a couple of colors.",
+  publishDate: "2027-02-11",
+  tags: ["Corta", "Open Source", "macOS"],
+  projects: ["corta"],
+};
+
+Last September, someone opened an issue called [*ghostly vertical line*](https://github.com/noah-qin/Corta/issues/165). It’s the first bug report I can find in Corta’s public repository from someone other than me.
+
+Corta had been out for less than a month. The person was running version 1.0.1 on an M1 Mac. They typed `clear`. The screen cleared, except for a faint line on the left side of the window.
+
+There was a note below the report. They’d written it in Japanese first and translated it into English, and they apologized in case anything sounded odd.
+
+I thanked them in Japanese, then asked in English if they could send a screenshot. I added that they were welcome to write in Japanese next time.
+
+A little over twenty minutes later, I posted a screenshot myself.
+
+## The one in the red circle
+
+Back then, Corta drew a short vertical line next to each command. Green for success, red for failure. The command you were still typing got a gray one.
+
+It made sense on a busy screen. A single gray line standing on an otherwise empty screen did look a little strange.
+
+I circled it in red, posted the image, and asked if that was the line they meant. I was pretty confident in my explanation. It was a command marker. I’d get rid of the gray one in the next release.
+
+Then I found the green and red ones.
+
+Corta stored commands and markers separately. Clearing the screen erased the text, but the old markers still remembered which rows they belonged to. My favorite detail was that `clear` is itself a command. It could clear the screen, exit successfully, and earn a fresh green line on the row it had just cleared.
+
+Getting rid of the gray marker would have fixed exactly the case I’d circled in my screenshot.
+
+[The fix landed on September 30](https://github.com/noah-qin/Corta/pull/178). Clearing the screen now clears the corresponding markers too. A fresh prompt starts with an empty margin. Corta waits for the command to finish before drawing the result.
+
+I went back to the issue to explain what I’d missed and tell them the fix would be in 1.1.0. I even said they didn’t need to reply. Just let me know if it still happened after the update.
+
+On October 3, after trying 1.1.1, they came back anyway.
+
+[“Fix confirmed!”](https://github.com/noah-qin/Corta/issues/165#issuecomment-5967735286)
+
+## About the Japanese
+
+In [my next comment](https://github.com/noah-qin/Corta/issues/165#issuecomment-5970315963), I thanked them for being what I called Corta’s first user. I asked whether they’d be interested in helping with a Japanese README so it would be easier to recommend Corta to friends.
+
+Their answer surprised me.
+
+They thought it was probably fine for Corta users to read the English README. How would I manage if everyone started reporting issues in their own language? Plenty of people used AI for translation anyway. The issue form, though, had been tricky even for them to follow in places. They offered to look at how to make it clearer in Japanese.
+
+I’d been thinking about how to make it easier to download Corta. They’d already downloaded it, installed it, used it for a while, found a problem, tracked me down, and filled out a confusing form. After all that, they’d worried about their English.
+
+## The second issue
+
+Around the same time, the same person opened [#211](https://github.com/noah-qin/Corta/issues/211).
+
+They gave two examples.
+
+`cd` and `ｃｄ`
+
+The second one uses full-width characters. It’s easy to type by accident if you’ve left a Japanese input method on. macOS briefly shows the input source near the cursor when you switch, but come back to the terminal a little later and that hint is long gone.
+
+They wanted a small indicator on the right side of the command line that would tell them which input source was active all the time.
+
+Corta has that feature now. By default it lives in the window toolbar. You can also put it where they originally suggested, to the right of the command line. If you type a command long enough to run into it, the indicator moves down out of the way.
+
+I still like the way those two issues look next to each other.
+
+The first time they came by, they wanted something on the screen to disappear.
+
+The second time, they wanted something else to stay.

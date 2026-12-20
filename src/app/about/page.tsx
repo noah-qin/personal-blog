@@ -1,105 +1,105 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { sharedMetadata } from "@/app/shared-metadata";
 import { site } from "@/lib/site";
 import { Timeline } from "./timeline";
 
 export const metadata: Metadata = {
   title: "About",
+  description:
+    "I’m Noah Qin, a high school student in Beijing applying to US colleges. I build Mac and iPhone apps in Swift and help organize Cobay meetups.",
   ...sharedMetadata({ path: "/about" }),
 };
 
 const stack = [
-  { label: "Languages", items: "Swift, Python, Java, Rust, SQL" },
-  { label: "Frameworks", items: "SwiftUI, PyTorch, Next.js, Spring Boot" },
-  { label: "Tools", items: "Git, Docker, VS Code, Xcode, Cursor" },
+  {
+    label: "Mac and iPhone",
+    items: "Swift, AppKit, SwiftUI, Core Text, Metal",
+  },
+  { label: "Developer tools and web", items: "Rust, TypeScript, Next.js" },
+  { label: "Research and data", items: "Python, PyTorch, SQL" },
+  { label: "Other tools I’ve used", items: "Java, Spring Boot, Docker" },
 ];
 
 export default function Page() {
   return (
-    <div className="mx-auto flex max-w-2xl flex-col gap-12">
+    <div className="mx-auto flex max-w-2xl flex-col gap-14 [&_a]:text-link [&_a]:underline-offset-4 [&_a:hover]:underline">
       <section>
-        <h1 className="mb-6 text-3xl font-bold">About Me</h1>
-        <div className="space-y-5 leading-[1.8] [&_strong]:text-foreground">
-          <p>
-            I am a software engineer and researcher targeting the{" "}
-            <strong>Class of 2027</strong>. My passion lies in dissecting
-            complex systems and rebuilding them with better efficiency and
-            design.
+        <h1 className="mb-6 text-4xl font-bold tracking-tight">About Me</h1>
+        <div className="space-y-5 leading-[1.8]">
+          <p className="text-xl/relaxed">
+            I’m Noah Qin, a high school student in Beijing. I’m currently
+            applying to undergraduate programs in the US.
           </p>
           <p>
-            It began in <strong>2018</strong> with a single line of Python. By{" "}
-            <strong>2021</strong>, I was integrating code with hardware,
-            competing in the <em>Beijing Robotics Competition</em> with custom
-            Arduino implementations. This engineering rigor carried into{" "}
-            <strong>2023</strong> at the <em>Jinpeng Sci-Tech Forum</em>.
+            I started learning Python in 2018. After that I spent a few years
+            tinkering with Arduino boards, entered a robotics competition, and
+            wrote a tool to organize data for my family’s business.
           </p>
           <p>
-            Recently, I&apos;ve shifted focus to solving tangible problems. In{" "}
-            <strong>2024</strong>, I engineered a Python-based data analysis
-            system to automate business intelligence for{" "}
-            <strong>my family&apos;s business</strong>. In <strong>2025</strong>
-            , I expanded into mobile development, launching{" "}
-            <strong>NightGuard</strong> on the App Store. I also actively
-            engaged with the industry by attending the{" "}
-            <em>Vivo Developer Conference</em>, while simultaneously working on
-            experimental Computer Vision research.
+            These days I mostly write Swift. In 2025,{" "}
+            <Link href="/projects/nightguard">NightGuard</Link> became my first
+            iPhone app on the App Store. In September 2026, I started building{" "}
+            <Link href="/projects/corta">Corta</Link>, a native Mac terminal. I
+            wrote the whole path from parsing a program’s output to drawing the
+            text with Metal in Swift. My{" "}
+            <a href="https://github.com/noah-qin/Corta/blob/main/docs/DECISIONS.md">
+              design notes
+            </a>{" "}
+            include a few ideas I tried and later deleted.
           </p>
           <p>
-            In <strong>2026</strong>, I pushed further on both the technical and
-            the community side. I advanced from Bronze to{" "}
-            <strong>USACO Platinum</strong> in a single contest, submitted my
-            first research paper to <em>EUSIPCO</em>, and earned two Kaggle
-            medals: a team <strong>silver in BirdCLEF+ 2026</strong> and a solo{" "}
-            <strong>
-              bronze in the NVIDIA Nemotron Model Reasoning Challenge
-            </strong>
-            . I also built <strong>Corta</strong>, a native macOS terminal
-            written in Swift.
+            In December I released{" "}
+            <Link href="/projects/relive">Relive Annals</Link>, which turns an
+            iPhone photo library into a journal. I test it with my own photos.
+            Lately I’ve been working on how it figures out when a trip started
+            and ended.
           </p>
           <p>
-            Beyond code, I expanded from building products to building
-            communities. I co-founded <strong>Cobay</strong>, where I organize
-            offline founder meetups and lead development of the website and
-            community product. I also continued exploring the wider builder
-            ecosystem through <em>AWS Summit China</em>,{" "}
-            <em>Cafe Cursor Beijing</em>, and the <em>Grok Bot Meetup</em>.
+            I also compete in programming and machine learning. In 2026 I
+            reached USACO Platinum and earned{" "}
+            <Link href="/projects/kaggle-competitions">
+              a team silver and a solo bronze on Kaggle
+            </Link>
+            . My first paper, on image classification with small training sets,
+            was rejected by EUSIPCO. The{" "}
+            <a href="https://github.com/noah-qin/Rethinking-Augmentation">
+              experiments and code
+            </a>{" "}
+            are on GitHub.
+          </p>
+          <p>
+            I’m a co-founder of <Link href="/projects/cobay">Cobay</Link>. I
+            help run in-person meetups for AI founders and developers and build
+            the website and tools our community uses.
           </p>
         </div>
       </section>
 
       <section>
         <h2 className="mb-4 text-2xl font-bold">Tech Stack</h2>
-        <ul className="grid gap-3">
-          {stack.map((group) => (
-            <li
-              key={group.label}
-              className="before:mr-2.5 before:inline-block before:size-2 before:rounded-full before:bg-indigo-500"
+        <dl className="divide-y divide-border border-y border-border">
+          {stack.map(({ label, items }) => (
+            <div
+              key={label}
+              className="grid gap-1 py-3 sm:grid-cols-[13rem_1fr]"
             >
-              <strong>{group.label}:</strong> {group.items}
-            </li>
+              <dt className="font-semibold">{label}</dt>
+              <dd className="text-muted">{items}</dd>
+            </div>
           ))}
-        </ul>
+        </dl>
       </section>
-
       <section>
-        <h2 className="text-2xl font-bold">Journey</h2>
+        <h2 className="text-2xl font-bold">Timeline</h2>
         <Timeline />
       </section>
-
       <section className="border-t border-border pt-8">
-        <h2 className="mb-4 text-2xl font-bold">Connect</h2>
-        <a
-          href={site.github}
-          className="inline-flex rounded-lg bg-zinc-900 px-5 py-2.5 font-semibold text-white dark:bg-white dark:text-zinc-900"
-        >
-          GitHub
-        </a>
-        <p className="mt-4 text-muted">
-          Contact me via{" "}
-          <a href={`mailto:${site.email}`} className="text-link">
-            {site.email}
-          </a>
-        </p>
+        <h2 className="mb-4 text-2xl font-bold">Get in touch</h2>
+        <div className="flex flex-wrap gap-x-6 gap-y-2">
+          <a href={site.github}>GitHub ↗</a>
+          <a href={`mailto:${site.email}`}>{site.email}</a>
+        </div>
       </section>
     </div>
   );

@@ -1,0 +1,68 @@
+export const metadata = {
+  title: "I Went Back to the Numbers After My Paper Was Rejected",
+  description: "My method lost 1.50 percentage points of accuracy. Its scores also varied less across five samples. I’m more cautious now about what that second result means.",
+  publishDate: "2027-01-28",
+  tags: ["Computer Vision", "Data Augmentation", "Research"],
+  projects: ["rethinking-data-augmentation"],
+};
+
+It’s almost a year since I submitted my first paper.
+
+Last February I sent a paper on image classification to EUSIPCO. In May I found out it hadn’t been accepted. The submission number was 1089. For some reason I still remember that.
+
+I pulled up my experiment tables again recently. If I had one minute to explain the paper today, I’d start with these two rows.
+
+<div className="my-6 overflow-x-auto">
+  <table className="w-full text-left text-sm leading-relaxed tabular-nums [&_th]:p-3 [&_td]:p-3 [&_tr]:border-b [&_tr]:border-border">
+    <caption className="pb-3 text-left font-semibold">Validation accuracy across five samples</caption>
+    <thead>
+      <tr><th scope="col">Method</th><th scope="col">Mean</th><th scope="col">Standard deviation</th></tr>
+    </thead>
+    <tbody>
+      <tr><th scope="row">RandAugment</th><td>42.24%</td><td>1.17 percentage points</td></tr>
+      <tr><th scope="row">My ColorJitter policy</th><td>40.74%</td><td>0.78 percentage points</td></tr>
+    </tbody>
+  </table>
+</div>
+
+On accuracy, I lost.
+
+## I thought I’d end up with a combination
+
+Say you have just 90 images of each class to train on. Crop an image, change the colors, or flip it horizontally, and the model gets to see different versions of the same image. That’s data augmentation.
+
+I wanted to find a few transformations that worked particularly well together. What if I changed the colors and then applied a geometric transformation? How strong should each be? How often should I apply it?
+
+I wrote a program to search through the options. It narrowed down the operations first, then tried different strengths and probabilities. Eventually I added another question to the selection process. If a method did well on one set of images and fell apart on the next, would I still want to pick it?
+
+Once I factored in the variation, what came out was much simpler than I’d imagined. Just ColorJitter, adjusting brightness, contrast, and saturation.
+
+## Where the five scores came from
+
+I divided the 50,000 training images in CIFAR-100 into five groups of 10,000, with no overlap. Within each group, I took 90 images per class for training and 10 for validation. I used ResNet-18 throughout. Each method ended up with five validation scores.
+
+The images changed every time. Some of the variation in that last column comes from changing the sample. Training five times on the same pictures with different random seeds would answer a different question.
+
+RandAugment led by 1.50 percentage points on average. The standard deviation for ColorJitter was 0.78 percentage points, about a third lower than RandAugment’s 1.17.
+
+“A third lower” fits beautifully in an abstract. These days I’d want the next sentence to explain what else I’d already used those pictures for.
+
+## I’d seen the scores when I picked the settings
+
+Suppose I have ten sets of parameters. I try each one on the same five groups of images and keep the one whose scores vary the least.
+
+Now someone asks how stable that configuration is.
+
+Of course those five scores look good. Looking good on that particular measure was part of how I picked the winner.
+
+I mentioned this limitation in the original manuscript. Keeping the groups separate makes sure a picture from group one can’t turn up again in group two. I still used the same validation data twice, first to choose a policy and then to report how it performed.
+
+If I ran the experiment again, I’d set some images aside right at the start. I’d decide how I was going to evaluate the methods, use the remaining images to pick operations, strengths, and probabilities, then freeze those choices before making a final comparison on the held-out images. I’d also want to try other models and datasets before drawing a broader conclusion.
+
+I don’t know how much this limitation figured in the reviewers’ decision. It’s the part I most want to redo.
+
+At one point I gave this project the very confident title *When More Is Not Better*.
+
+I think I’d put a question mark on it now.
+
+[Experiments and code](https://github.com/noah-qin/Rethinking-Augmentation) · [Submitted manuscript](https://github.com/noah-qin/Rethinking-Augmentation/blob/main/eusipco2026/main.tex)
