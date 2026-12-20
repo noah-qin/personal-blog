@@ -1,0 +1,42 @@
+import scrapbook from "./scrapbook.png";
+import stamps from "./stamps.png";
+import ticket from "./ticket.png";
+
+export const metadata = {
+  title: "Relive Annals",
+  description: "An iPhone journal made from your camera roll, one page per year. Each trip gets a ticket. Each return to a familiar place adds a stamp.",
+  publishDate: "2026-12-01",
+  tags: ["iOS", "Swift", "Photography", "Travel", "Privacy"],
+  group: "Actively Maintained",
+  status: "Released",
+  detail: "iPhone · App Store",
+  links: [
+    { label: "App Store", href: "https://apps.apple.com/us/app/relive-annals/id6834366690" },
+    { label: "Website", href: "https://relive.noahqin.dev/en/" },
+    { label: "Support", href: "https://relive.noahqin.dev/en/support/" },
+    { label: "Privacy", detailOnly: true, href: "https://relive.noahqin.dev/en/privacy/" },
+  ],
+  screenshots: [
+    { src: scrapbook, alt: "A scrapbook organized by year in Relive Annals." },
+    { src: stamps, alt: "A card stamped each time you return to a familiar place." },
+    { src: ticket, alt: "A ticket listing the dates and places of a trip alongside its photos." },
+  ],
+};
+
+## A page for each year
+
+I wanted to see how much I could remember from the photos already on my phone. Relive starts with the photos you give it permission to read. It uses their timestamps and locations to group them into trips, then arranges the trips by year. You can open a page and add a few lines as details come back to you.
+
+You can also divide the journal into chapters of your own, like elementary school, high school, or the years you lived in a particular city.
+
+## Tickets and stamps
+
+Each ticket lists where you went and when. If you come back to the same place years later, another stamp appears on its card.
+
+A map often has a different name for a place than you do. You can rename it, split a trip in two, or merge trips that belong together. Pages can be exported as images or PDFs.
+
+## What stays on your phone
+
+Photo analysis and journal assembly happen on your iPhone. Relive doesn’t send your photos to me. Optional iCloud sync keeps your notes and edits in your own iCloud account. For online place-name lookups, Relive rounds latitude and longitude to the nearest tenth of a degree before sending them to Apple Maps.
+
+Relive Annals launched on the App Store in December 2026. Version 1.1 improved how it distinguishes return visits from trips during the same holiday and how it assigns dates when a trip crosses time zones.

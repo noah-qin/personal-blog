@@ -16,9 +16,10 @@ export default async function Page() {
       <header className="mb-12 max-w-2xl">
         <h1 className="mb-4 text-4xl font-bold">Writing</h1>
         <p className="leading-relaxed text-muted">
-          Reflection on coding, research, and the future.{" "}
+          Development notes, research reflections, and stories from events I’ve
+          attended.{" "}
           <Link href="/archive" className="text-sm text-link">
-            View Archive →
+            Browse by date →
           </Link>
         </p>
       </header>

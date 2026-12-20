@@ -3,23 +3,13 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { sharedMetadata } from "@/app/shared-metadata";
-import { ProjectBadges } from "@/components/project-card";
-import { getEntry, getProjects } from "@/lib/content";
+import {
+  ProjectBadges,
+  ProjectGallery,
+  ProjectLinks,
+} from "@/components/project-card";
+import { getPosts, getProject, getProjects } from "@/lib/content";
 import { tagSlug } from "@/lib/tags";
-
-const linkLabels = {
-  app: "App Store",
-  research: "View Paper",
-  other: "Visit Website",
-};
-
-async function getProject(slug: string) {
-  const project = (await getProjects()).find(
-    (project) => project.slug === slug,
-  );
-  const entry = await getEntry("projects", slug);
-  return project && entry ? { ...project, Content: entry.default } : null;
-}
 
 export async function generateStaticParams() {
   return (await getProjects()).map((project) => ({ slug: project.slug }));
@@ -34,7 +24,10 @@ export async function generateMetadata({
     ? {
         title: project.title,
         description: project.description,
-        ...sharedMetadata({ path: `/projects/${slug}` }),
+        ...sharedMetadata({
+          path: `/projects/${slug}`,
+          image: project.screenshots?.[0].src.src,
+        }),
       }
     : {};
 }
@@ -47,6 +40,9 @@ async function ProjectDetails({
   if (!project) notFound();
 
   const { Content } = project;
+  const related = (await getPosts()).filter((post) =>
+    post.projects?.includes(slug),
+  );
 
   return (
     <article className="mx-auto max-w-2xl">
@@ -68,28 +64,26 @@ async function ProjectDetails({
             </Link>
           ))}
         </div>
-        <div className="mt-6 flex justify-center gap-4">
-          {project.link && (
-            <a
-              href={project.link}
-              className="inline-flex rounded-lg bg-zinc-900 px-5 py-2.5 font-semibold text-white dark:bg-white dark:text-zinc-900"
-            >
-              {linkLabels[project.projectType]} ↗
-            </a>
-          )}
-          {project.github && (
-            <a
-              href={project.github}
-              className="inline-flex rounded-lg border border-border bg-soft px-5 py-2.5 font-semibold"
-            >
-              GitHub
-            </a>
-          )}
-        </div>
+        <ProjectLinks project={project} />
       </header>
+      <ProjectGallery project={project} />
       <div className="leading-[1.8] text-foreground/90">
         <Content />
       </div>
+      {related.length > 0 && (
+        <aside className="mt-12 space-y-3 border-t border-border pt-6">
+          <h2 className="text-lg font-bold">Related writing</h2>
+          {related.map((post) => (
+            <Link
+              key={post.slug}
+              href={`/blog/${post.slug}`}
+              className="block text-link hover:underline"
+            >
+              {post.title} →
+            </Link>
+          ))}
+        </aside>
+      )}
     </article>
   );
 }

@@ -4,15 +4,9 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { sharedMetadata } from "@/app/shared-metadata";
 import { Comments } from "@/components/comments";
-import { getEntry, getPosts } from "@/lib/content";
+import { getPost, getPosts, getProjects, previewPosts } from "@/lib/content";
 import { formatLongDate } from "@/lib/format";
 import { site } from "@/lib/site";
-
-async function getPost(slug: string) {
-  const post = (await getPosts()).find((post) => post.slug === slug);
-  const entry = await getEntry("blog", slug);
-  return post && entry ? { ...post, Content: entry.default } : null;
-}
 
 export async function generateStaticParams() {
   return (await getPosts()).map((post) => ({ slug: post.slug }));
@@ -44,6 +38,9 @@ async function PostDetails({
   if (!post) notFound();
 
   const { Content } = post;
+  const related = (await getProjects()).filter((project) =>
+    post.projects?.includes(project.slug),
+  );
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
@@ -77,14 +74,32 @@ async function PostDetails({
       <div className="leading-[1.8] text-foreground/90">
         <Content />
       </div>
-      <div className="mt-16 border-t border-border pt-8">
+      {related.length > 0 && (
+        <aside className="mt-12 space-y-3 border-t border-border pt-6">
+          <h2 className="text-lg font-bold">
+            {related.length === 1 ? "Related project" : "Related projects"}
+          </h2>
+          {related.map((project) => (
+            <Link
+              key={project.slug}
+              href={`/projects/${project.slug}`}
+              className="block text-link hover:underline"
+            >
+              {project.title} →
+            </Link>
+          ))}
+        </aside>
+      )}
+      <div className="mt-10">
         <Link href="/blog" className="text-link">
-          ← Back to Essays
+          ← Back to Writing
         </Link>
       </div>
-      <div className="mt-16 border-t border-border pt-8">
-        <Comments />
-      </div>
+      {!previewPosts && (
+        <div className="mt-16 border-t border-border pt-8">
+          <Comments />
+        </div>
+      )}
     </article>
   );
 }

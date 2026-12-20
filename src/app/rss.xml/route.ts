@@ -1,4 +1,4 @@
-import { getPosts } from "@/lib/content";
+import { getPosts, publicationTime } from "@/lib/content";
 import { site } from "@/lib/site";
 
 function escapeXml(value: string) {
@@ -19,7 +19,7 @@ export async function GET() {
       <link>${url}</link>
       <guid isPermaLink="true">${url}</guid>
       <description>${escapeXml(post.description)}</description>
-      <pubDate>${new Date(post.publishDate).toUTCString()}</pubDate>
+      <pubDate>${new Date(publicationTime(post.publishDate)).toUTCString()}</pubDate>
     </item>`;
     })
     .join("\n");

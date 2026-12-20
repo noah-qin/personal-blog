@@ -3,21 +3,11 @@ import Image from "next/image";
 import Link from "next/link";
 import { sharedMetadata } from "@/app/shared-metadata";
 import avatar from "@/assets/avatar.png";
+import { Contributions } from "@/components/contributions";
 import { PostRow } from "@/components/post-row";
-import { ProjectCard } from "@/components/project-card";
+import { SelectedWork } from "@/components/project-card";
 import { getPosts, getProjects } from "@/lib/content";
 import { site } from "@/lib/site";
-
-const technologies = [
-  "Swift",
-  "Python",
-  "Java",
-  "Rust",
-  "SQL",
-  "PyTorch",
-  "Next.js",
-  "Spring Boot",
-];
 
 export const metadata: Metadata = sharedMetadata({ path: "/" });
 
@@ -41,42 +31,29 @@ export default async function Page() {
           __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
         }}
       />
-      <section className="grid items-center gap-12 pt-6 pb-15 md:grid-cols-2 md:pt-15 md:pb-20">
+      <section className="grid items-center gap-5 pb-12 md:grid-cols-[1fr_32%] md:gap-10 md:pb-14">
         <div className="order-2 md:order-1">
-          <h1 className="mb-6 text-5xl/[1.05] font-bold tracking-[-0.04em] md:text-[3.5rem]">
+          <h1 className="mb-4 text-[clamp(2rem,10vw,3rem)]/[1.05] font-bold tracking-[-0.04em] md:text-[3.5rem]">
             Hi, I&apos;m{" "}
             <span className="bg-linear-to-r from-indigo-500 to-purple-600 bg-clip-text text-transparent">
               Noah Qin
             </span>
             .
           </h1>
-          <p className="text-xl/[1.65] text-muted [&_strong]:text-foreground">
-            Class of 2027 Applicant. I build <strong>systems</strong>,{" "}
-            <strong>products</strong>, and <strong>communities</strong>. From
-            open-source developer tools and iOS apps to Cobay, I turn technical
-            ideas into things people can use together.
+          <p className="max-w-lg text-lg/[1.65] text-pretty text-muted md:text-xl/[1.65]">
+            I build native macOS and iOS apps in Swift. I also co‑founded{" "}
+            <Link href="/projects/cobay" className="text-link hover:underline">
+              Cobay
+            </Link>
+            , a community for AI developers and founders.
           </p>
-          <div className="mt-6 flex gap-4">
-            <Link
-              href="/projects"
-              className="inline-flex rounded-lg bg-zinc-900 px-5 py-2.5 font-semibold text-white dark:bg-white dark:text-zinc-900"
-            >
-              View Projects
-            </Link>
-            <Link
-              href="/blog"
-              className="inline-flex rounded-lg border border-border bg-soft px-5 py-2.5 font-semibold"
-            >
-              Read Essays
-            </Link>
-          </div>
         </div>
-        <div className="group/hero relative order-1 mx-auto grid aspect-square w-full max-w-52 place-items-center md:order-2 md:max-w-none">
+        <div className="group/hero relative order-1 mx-auto grid aspect-square w-full max-w-40 place-items-center md:order-2 md:max-w-none">
           <div className="absolute inset-[8%] rounded-full group-has-checked/hero:[animation-play-state:paused] motion-safe:animate-glow bg-linear-45 from-primary to-purple-500 opacity-25 blur-[60px]" />
           <Image
             src={avatar}
-            alt="Noah Qin Avatar"
-            sizes="(min-width: 768px) 290px, 136px"
+            alt="Hand-drawn portrait of Noah Qin"
+            sizes="(min-width: 768px) 190px, 104px"
             loading="eager"
             fetchPriority="high"
             className="relative w-[65%] drop-shadow-2xl group-has-checked/hero:[animation-play-state:paused] motion-safe:animate-float"
@@ -95,36 +72,23 @@ export default async function Page() {
         </div>
       </section>
 
-      <section className="mb-20">
-        <p className="text-[0.8125rem] font-bold tracking-widest text-muted uppercase">
-          Technologies I work with
-        </p>
-        <div className="mt-4 flex flex-wrap gap-7 text-xl font-bold opacity-80">
-          {technologies.map((name) => (
-            <span key={name}>{name}</span>
-          ))}
-        </div>
-      </section>
-
-      <section className="mb-20">
-        <div className="mb-6 flex items-center justify-between">
-          <h2 className="text-2xl font-bold">Featured Projects</h2>
-          <Link href="/projects" className="text-sm text-link">
-            View All →
+      <section className="mb-16">
+        <div className="mb-6 flex items-baseline justify-between gap-3">
+          <h2 className="text-2xl font-bold tracking-tight">Selected Work</h2>
+          <Link href="/projects" className="text-sm text-link hover:underline">
+            All projects →
           </Link>
         </div>
-        <div className="grid gap-6 md:grid-cols-2">
-          {projects.slice(0, 2).map((project) => (
-            <ProjectCard key={project.slug} project={project} />
-          ))}
-        </div>
+        <SelectedWork projects={projects} featured />
       </section>
 
-      <section className="mb-20">
+      <Contributions />
+
+      <section className="mt-16 mb-12">
         <div className="mb-6 flex items-center justify-between">
-          <h2 className="text-2xl font-bold">Latest Essays</h2>
+          <h2 className="text-2xl font-bold">Recent Writing</h2>
           <Link href="/blog" className="text-sm text-link">
-            Read Blog →
+            All posts →
           </Link>
         </div>
         <div className="flex flex-col gap-2">

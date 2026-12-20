@@ -1,65 +1,51 @@
+import screenshot from "./screenshot.png";
+import poster from "./interaction-demo-poster.png";
+
 export const metadata = {
   title: "Corta",
-  description: "A fast, focused terminal made for Mac. Built in Swift, with Metal 4 rendering, native CJK input, and a dependency-free terminal core.",
+  description: "A native Mac terminal I wrote from scratch in Swift. It has a dependency-free terminal core, Metal 4 rendering, split panes, SSH, and remote file editing.",
   publishDate: "2026-09-04",
-  tags: ["macOS", "Swift", "DevTools", "Open Source"],
-  projectType: "other",
-  stats: "15 Releases",
-  github: "https://github.com/noah-qin/Corta",
+  tags: ["macOS", "Swift", "AppKit", "Metal", "DevTools", "Open Source"],
+  group: "Actively Maintained",
+  status: "Released",
+  detail: "macOS · Open source",
+  links: [
+    { label: "Download for Mac", shortLabel: "Download", href: "https://github.com/noah-qin/Corta/releases/latest" },
+    { label: "Website & demo", shortLabel: "Demo", href: "https://corta.noahqin.dev/en/#demo" },
+    { label: "GitHub", href: "https://github.com/noah-qin/Corta" },
+  ],
+  screenshots: [{ src: screenshot, alt: "Three Corta panes showing a character alignment test, a pangolin, and a color gradient." }],
 };
 
-**Corta** is a native macOS terminal built in Swift. It is made for people who live in the terminal: crisp text, native input, and remote workflows that feel like part of the Mac rather than something bolted on.
+**Requires macOS 26 or later on an Apple silicon Mac with Metal 4 support.**
 
-## Why I Built This
+## How much of it is Swift?
 
-I spend most of my day in a terminal, and I type in both English and Chinese. Many terminals treat CJK input and IME composition as an afterthought, and many treat macOS as just another platform to support. I wanted a terminal that goes _through_ AppKit instead of around it, and that is fast enough to prove it with numbers.
+Right down to the first byte a program sends.
 
-## Technical Highlights
+A command-line program mixes text with instructions to change colors, move the cursor, or erase part of the screen. I wrote [CortaTerminal](https://github.com/noah-qin/Corta/tree/main/CortaTerminal), a standalone Swift package, to interpret those instructions, update the grid of characters, and keep track of selections and scrollback.
 
-- **Metal 4 rendering** with Core Text font fallback
-- **Native Mac input**: CJK input and IME composition, VoiceOver, Secure Keyboard Entry, Services, Quick Terminal, and Shortcuts actions
-- **Measured performance**: 2.3× the core throughput of v1.1, a frame less of full-screen input latency, and 11 MiB instead of 185 MiB for 100,000 lines of history, each figure published with its method and its gaps
-- **Zero-dependency terminal core** written in Swift, with resource limits for untrusted output and a sandboxed image decoder
-- **Security by omission**: clipboard reads and title queries are deliberately not supported
+That separation makes it easy to reproduce bugs. I can record a stream of output, replay it through the package, and check which cell the cursor ends up in without launching the Mac app.
 
-## Features
+## Using Corta on a Mac
 
-- Split panes, scrollback search, and a command palette
-- True colour, OSC 8 links, and the Kitty keyboard and graphics protocols
-- Shell integration for zsh, bash, and fish, plus restored layouts
-- System OpenSSH with your `~/.ssh/config`
-- A Finder-like SFTP browser with drag and drop
-- Remote files opened in your local editor, with a conflict check before upload
-- One settings store shared by the Settings window and `~/.config/corta/config`
-- Developer ID-signed, notarised releases with in-app updates
+AppKit manages the windows. Core Text lays out the text and Metal 4 draws each frame. You can split a window into panes, search past output, or bring up a quick terminal with a keyboard shortcut. Corta works with macOS input methods, VoiceOver, and Shortcuts.
 
-## Development Timeline
+<figure className="my-8">
+  <video className="w-full rounded-xl" controls muted playsInline preload="none" poster={poster.src} src="/corta-demo.mp4" aria-label="Corta demo without audio">
+    <a href="/corta-demo.mp4">Download the demo</a>
+  </video>
+  <figcaption className="mt-2 text-center text-sm text-muted">Splitting panes, switching tabs, and checking running tasks in one Mac window.</figcaption>
+</figure>
 
-<table>
-  <thead>
-    <tr>
-      <th>Date</th>
-      <th>Version</th>
-      <th>Milestone</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>Sep 1</td>
-      <td>—</td>
-      <td>First commit</td>
-    </tr>
-    <tr>
-      <td>Sep 4</td>
-      <td>v0.1.0</td>
-      <td>First release</td>
-    </tr>
-    <tr>
-      <td>Oct 19</td>
-      <td>v1.2.3</td>
-      <td>Latest release, 15 releases in 7 weeks</td>
-    </tr>
-  </tbody>
-</table>
+For remote work, Corta reads your existing SSH configuration. You can browse a server over SFTP and open a remote file in your local editor. Before uploading your edits, Corta checks whether the copy on the server has changed.
 
-Corta requires macOS 26 on Apple silicon. Downloads are on [GitHub Releases](https://github.com/noah-qin/Corta/releases/latest).
+## Keeping up with a busy terminal
+
+A process can write logs much faster than a display can refresh. Corta reads and parses that output off the main thread. The renderer picks up the current state when the display needs another frame.
+
+In an October 2026 test on the same Mac, I measured the extra resident memory needed to keep 100,000 lines of history under sustained output. I got it down from **185 MiB to 11.4 MiB**. There was a cost. Preparing the first search took 44.7 ms, up from 27.2 ms. [Benchmark setup and results](https://github.com/noah-qin/Corta/blob/main/docs/PERFORMANCE.md)
+
+## From the first release to v1.9.2
+
+I released Corta in September 2026. By December 19, I’d shipped **33 public releases**. In [v1.9.2](https://github.com/noah-qin/Corta/releases/tag/v1.9.2), I fixed a [gap between colored blocks in a Starship prompt](https://github.com/noah-qin/Corta/issues/697). At certain font sizes, the separators shrank just enough to let the background show through. Corta now [draws them to the edges of the cells](https://github.com/noah-qin/Corta/pull/698).

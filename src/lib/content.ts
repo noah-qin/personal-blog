@@ -15,13 +15,36 @@ type Entry = {
 export type Post = Entry & {
   cover?: StaticImageData;
   readingTime: string;
+  projects?: string[];
 };
 
+export const projectGroups = [
+  "Actively Maintained",
+  "Research & Competitions",
+  "In Development",
+  "Community",
+  "Past Work",
+] as const;
+
 export type Project = Entry & {
-  projectType: "app" | "research" | "other";
-  stats?: string;
-  link?: string;
-  github?: string;
+  group: (typeof projectGroups)[number];
+  status:
+    | "Released"
+    | "In development"
+    | "Archived"
+    | "Delisted"
+    | "Challenge entry"
+    | "Research"
+    | "Competition"
+    | "Co-founder";
+  detail: string;
+  links?: {
+    label: string;
+    href: string;
+    shortLabel?: string;
+    detailOnly?: boolean;
+  }[];
+  screenshots?: { src: StaticImageData; alt: string }[];
 };
 
 type Collection = "blog" | "projects";
@@ -56,7 +79,7 @@ function byDate(a: Entry, b: Entry) {
   return b.publishDate.localeCompare(a.publishDate);
 }
 
-export async function getPosts(): Promise<Post[]> {
+async function readPosts(): Promise<Post[]> {
   "use cache";
   // Content only changes with a new deployment.
   cacheLife("max");
@@ -73,6 +96,27 @@ export async function getPosts(): Promise<Post[]> {
   return posts.sort(byDate);
 }
 
+export const previewPosts =
+  process.env.NODE_ENV === "development" && process.env.PREVIEW_POSTS === "1";
+
+// Publication dates are calendar days in Beijing, regardless of the server's zone.
+export function publicationTime(date: string) {
+  return Date.parse(`${date}T00:00:00+08:00`);
+}
+
+export async function getPosts() {
+  "use cache";
+  const posts = await readPosts();
+  const now = Date.now();
+  const visible = previewPosts
+    ? posts
+    : posts.filter((post) => publicationTime(post.publishDate) <= now);
+  // Recheck on a short interval only while there are scheduled posts.
+  if (visible.length === posts.length) cacheLife("max");
+  else cacheLife("minutes");
+  return visible;
+}
+
 export async function getProjects(): Promise<Project[]> {
   "use cache";
   // Content only changes with a new deployment.
@@ -86,7 +130,14 @@ export async function getProjects(): Promise<Project[]> {
   return projects.sort(byDate);
 }
 
-export async function getEntry(collection: Collection, slug: string) {
-  if (!getSlugs(collection).includes(slug)) return null;
-  return load(collection, slug);
+export async function getPost(slug: string) {
+  const post = (await getPosts()).find((entry) => entry.slug === slug);
+  return post ? { ...post, Content: (await load("blog", slug)).default } : null;
+}
+
+export async function getProject(slug: string) {
+  const project = (await getProjects()).find((entry) => entry.slug === slug);
+  return project
+    ? { ...project, Content: (await load("projects", slug)).default }
+    : null;
 }

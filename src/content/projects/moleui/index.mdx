@@ -1,0 +1,17 @@
+export const metadata = {
+  title: "MoleUI",
+  description: "An unofficial SwiftUI app for Mole on macOS. It showed system activity, broke down disk usage, and let you preview a cleanup.",
+  publishDate: "2026-03-02",
+  tags: ["macOS", "SwiftUI", "Open Source", "DevTools"],
+  group: "Past Work",
+  status: "Archived",
+  detail: "macOS · SwiftUI",
+  links: [
+    { label: "Archived source", href: "https://github.com/noah-qin/MoleUI" },
+    { label: "My contributions to Mole", href: "https://github.com/tw93/Mole/pulls?q=is%3Apr+author%3Anoah-qin+is%3Amerged" },
+  ],
+};
+
+While building MoleUI, I needed a way for the interface to read the output of [Mole](https://github.com/tw93/Mole). I added JSON output to Mole’s [system status](https://github.com/tw93/Mole/pull/529) and [disk analysis](https://github.com/tw93/Mole/pull/533) commands so other apps and scripts could use it too.
+
+I archived MoleUI after Mole introduced its own Mac app.

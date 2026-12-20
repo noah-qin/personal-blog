@@ -57,7 +57,13 @@ function lightDismissFallback(event: MouseEvent<HTMLDialogElement>) {
   if (!inside) dialog.close();
 }
 
-export function CommandMenuProvider({ children }: { children: ReactNode }) {
+export function CommandMenuProvider({
+  children,
+  searchGroups,
+}: {
+  children: ReactNode;
+  searchGroups: typeof groups;
+}) {
   const router = useRouter();
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [query, setQuery] = useState("");
@@ -67,7 +73,7 @@ export function CommandMenuProvider({ children }: { children: ReactNode }) {
   const listboxId = `${id}-listbox`;
   const optionId = (index: number) => `${id}-option-${index}`;
 
-  const results = groups
+  const results = (query.trim() ? [...groups, ...searchGroups] : groups)
     .map((group) => ({
       ...group,
       commands: group.commands.filter((command) =>

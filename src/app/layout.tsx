@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import { CommandMenuProvider } from "@/components/command-menu";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
+import { getPosts, getProjects, previewPosts } from "@/lib/content";
 import { site } from "@/lib/site";
 import { themeScript } from "@/lib/theme";
 import "./globals.css";
@@ -31,7 +32,19 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default async function RootLayout({ children }: LayoutProps<"/">) {
+  const [projects, posts] = await Promise.all([getProjects(), getPosts()]);
+  const searchGroups = [
+    { heading: "Projects", path: "/projects", entries: projects },
+    { heading: "Writing", path: "/blog", entries: posts },
+  ].map(({ heading, path, entries }) => ({
+    heading,
+    commands: entries.map(({ title, slug, tags }) => ({
+      href: `${path}/${slug}`,
+      label: title,
+      keywords: [title, slug, ...tags].join(" ").toLowerCase(),
+    })),
+  }));
   return (
     <html
       lang="en"
@@ -48,8 +61,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body className="bg-background font-sans text-foreground">
-        <CommandMenuProvider>
+        <CommandMenuProvider searchGroups={searchGroups}>
           <SiteHeader />
+          {previewPosts && (
+            <p className="mx-auto max-w-4xl px-6 text-center text-sm text-link">
+              Local preview · Scheduled posts included · Beijing dates
+            </p>
+          )}
           <main className="mx-auto min-h-[calc(100vh-180px)] max-w-4xl px-6 py-12">
             {children}
           </main>

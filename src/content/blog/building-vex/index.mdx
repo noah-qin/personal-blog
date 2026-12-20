@@ -1,6 +1,7 @@
 export const metadata = {
   title: "Building a Multi-Language Version Manager from Scratch",
   description: "Why I got tired of nvm, rustup, pyenv all fighting over my home directory — and decided to build Vex.",
+  projects: ["vex"],
   publishDate: "2026-03-15",
   tags: ["Rust", "DevTools", "Open Source"],
 };
@@ -38,13 +39,9 @@ February 27th, v0.1.0 went up on GitHub. It could install Node, switch versions,
 
 The next 24 hours I shipped 4 patches — v0.1.1 through v0.1.4. Because the distance between "it runs" and "it works" was bigger than I expected. Edge cases came crawling out: what if the path doesn't exist, what if permissions are wrong, what if the download cuts out halfway.
 
-March 8th, v0.2.0. Started adding more languages — Go, Java, Rust. The biggest lesson from this phase: every additional language doesn't add complexity linearly, it adds it exponentially. Every language has different version numbering schemes, different download sources, different post-install directory structures.
+On March 8, I released v0.2.0 with support for Go, Java, Rust, and Python. Each language brought its own version numbering rules, download locations, and directory structure after extraction. I’d set out to memorize fewer commands and ended up taking on the quirks of five toolchains.
 
-March 9th, v1.0.0. I decided it was stable enough. Core features complete, error handling on all critical paths, security hardened — TOCTOU protection, ownership validation, path traversal guards. The gap between "it works" and "I'd let someone else use it" is entirely made of defensive programming.
-
-After that, continued iteration. v1.1 through v1.4 was a rapid feature expansion phase — Python support, lockfiles, team config sync, project templates. v1.5 and v1.6 entered a maturation phase — npm global management, historical Rust version support, `vex doctor` health checks.
-
-As of now: 6 weeks, 19 releases. 5 languages. Homebrew tap, GitHub Action, `.tool-versions` workflow.
+I released v1.0.0 on March 9. Once a tool can change someone else’s development environment, you have to ask what a failed download leaves behind. When they open a new terminal, will it still find the tools they had before?
 
 My home directory has one folder: `~/.vex`.
 
@@ -58,4 +55,6 @@ Ship early. v0.1.0 was rough, but it got me real feedback. Waiting for perfect m
 
 And security isn't a feature you bolt on at the end. I did TOCTOU protection and path traversal guards before v1.0 because a version manager touches the filesystem and PATH directly — if that's not secure, your entire development environment isn't secure.
 
-Vex is open source: [github.com/noah-qin/vex](https://github.com/noah-qin/vex). Try it, open issues, contribute.
+---
+
+**Update.** Vex later gained npm global package management, support for older Rust versions, a Homebrew tap, and a GitHub Action. I released the final version, [v1.7.0](https://github.com/noah-qin/vex/releases/tag/v1.7.0), on May 2, 2026. The project is now archived. The [source code](https://github.com/noah-qin/vex) is still available.

@@ -1,41 +1,38 @@
 export const metadata = {
-  title: "Rethinking Data Augmentation for Small-Sample Learning: A Stability-Aware Search",
-  description: "A stability-aware search pipeline for optimizing data augmentation in small-sample learning, submitted to EUSIPCO 2026.",
+  title: "Data Augmentation for Small-Sample Image Classification",
+  description: "I tested how augmentation affected both average accuracy and the variation between five small samples of CIFAR-100.",
   publishDate: "2026-02-03",
-  tags: ["AI", "Computer Vision", "Small-Sample Learning", "Publication"],
-  projectType: "research",
-  stats: "Not Accepted",
-  github: "https://github.com/noah-qin/Rethinking-Augmentation",
+  tags: ["Computer Vision", "Small-Sample Learning", "PyTorch", "Research"],
+  group: "Research & Competitions",
+  status: "Research",
+  detail: "EUSIPCO 2026 · Not accepted",
+  links: [
+    { label: "Experiments", href: "https://github.com/noah-qin/Rethinking-Augmentation" },
+    { label: "Manuscript", href: "https://github.com/noah-qin/Rethinking-Augmentation/blob/main/eusipco2026/main.tex" },
+  ],
 };
 
-## Submission Outcome
+With very little training data, how much does a wider range of image transformations help? How different would the scores look if I drew another set of images?
 
-> **Update (May 2026):** This paper was not accepted by **EUSIPCO 2026**. The result was disappointing, but the submission exposed areas where the methodology and experimental validation can be strengthened. I plan to carry those lessons into future research.
+## Five samples
 
-- **Paper ID**: 1089
-- **Track 1**: VIP - Visual Information Processing (Signal processing for computer vision)
-- **Track 2**: SiG-DML - Signal and Data Analytics for Machine Learning (Neural network learning)
+I trained ResNet-18 on five non-overlapping subsets of CIFAR-100. Each subset contained 90 training images and 10 validation images per class.
 
-## Abstract
+<div className="my-6 overflow-x-auto">
+  <table className="w-full text-left text-sm leading-relaxed tabular-nums [&_th]:p-3 [&_td]:p-3 [&_tr]:border-b [&_tr]:border-border">
+    <caption className="pb-3 text-left font-semibold">Validation accuracy across five subsets</caption>
+    <thead>
+      <tr><th scope="col">Method</th><th scope="col">Mean</th><th scope="col">Standard deviation</th></tr>
+    </thead>
+    <tbody>
+      <tr><th scope="row">RandAugment</th><td>42.24%</td><td>1.17 percentage points</td></tr>
+      <tr><th scope="row">Tuned ColorJitter</th><td>40.74%</td><td>0.78 percentage points</td></tr>
+    </tbody>
+  </table>
+</div>
 
-In the context of **Few-Shot Learning** (specifically limited to ~100 samples per class), this research aims to utilize a systematic **Pipeline** to discover the **optimal combination of foundational data augmentation operations**. The objective is to verify that a superimposed strategy (multi-op) significantly enhances model accuracy and robustness compared to single-operation baselines.
+RandAugment scored **1.50 percentage points higher** on average. The scores for the ColorJitter policy I selected with stability in mind were closer together. I used the same validation data to select the policy and report the results, so the comparison still needs an independent test.
 
-### Key Innovations
+## Submission
 
-- **Stability-Aware Search**: A novel three-stage pipeline initialized based on "Human Priors" restricts the search space to avoid overfitting.
-- **Multi-Op Superposition**: Verifying that rational combinations of operations outperform single operations.
-- **Joint Search**: Moving away from fixed probability constraints to jointly optimize magnitude ($m$) and probability ($p$).
-
-### Key Dates (EUSIPCO 2026)
-
-- **Submission Date**: Feb 03, 2026 (Submitted)
-- **Decision**: May 12, 2026 (Not accepted)
-- **Camera Ready / Registration**: Not applicable
-
-### Methodology
-
-1. **Phase A**: Breadth-first screening to identify effective individual operations.
-2. **Phase B**: Depth-first parameter tuning to find the optimal magnitude and probability.
-3. **Phase C**: Greedy superposition to construct the final combinatorial strategy.
-
-_View the code and detailed experiments on GitHub._
+I submitted *Rethinking Data Augmentation for Small-Sample Learning: A Stability-Aware Search* to EUSIPCO 2026 in February. I learned in May that the paper hadn’t been accepted.

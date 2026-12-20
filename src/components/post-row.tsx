@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { Post } from "@/lib/content";
+import { formatLongDate } from "@/lib/format";
 
 export function PostRow({ post }: { post: Post }) {
   return (
@@ -10,6 +11,12 @@ export function PostRow({ post }: { post: Post }) {
       className="group -mx-4 flex items-center justify-between gap-6 rounded-xl p-4 hover:bg-soft/65"
     >
       <div>
+        <time
+          dateTime={post.publishDate}
+          className="mb-1.5 block font-mono text-xs text-muted"
+        >
+          {formatLongDate(post.publishDate)}
+        </time>
         <h3 className="mb-2 font-bold">{post.title}</h3>
         <p className="text-sm/relaxed text-muted">{post.description}</p>
         <div className="flex flex-wrap gap-2 pt-2 font-mono text-xs text-muted">
