@@ -1,16 +1,16 @@
 export const metadata = {
   title: "From MoleUI to Mole, One Second at a Time",
   description: "I added JSON output to Mole and got CPU and memory readings right away. Why did measuring network speed take an extra second?",
-  publishDate: "2027-02-25",
+  publishDate: "2026-04-15",
   tags: ["SwiftUI", "CLI", "Open Source"],
   projects: ["moleui"],
 };
 
-About a year ago, I sent a change to [Mole](https://github.com/tw93/Mole) to save people some time.
+In late February, I sent a change to [Mole](https://github.com/tw93/Mole) to save people some time.
 
 A few days later, I sent another one that deliberately made a command take a second longer.
 
-Both changes have a little to do with a Mac app I was building around then.
+Both changes tie into a Mac app I started building in March.
 
 ## The time I saved
 
@@ -18,7 +18,7 @@ Mole is a Mac cleanup tool. Back then, one of its log cleanup steps could spend 
 
 First it walked the directory to add up the sizes. Then it went back in to see whether there were files to process. When it actually got to work, it walked the directory again. With a few files you’d never notice. With that many files and very little happening on screen, it was hard to tell whether Mole was still busy or had frozen.
 
-I combined the scans, tallying up sizes as the files came in, and added progress updates to the outer loop. [That pull request](https://github.com/tw93/Mole/pull/496) was merged in late February last year.
+I combined the scans, tallying up sizes as the files came in, and added progress updates to the outer loop. [That pull request](https://github.com/tw93/Mole/pull/496) was merged on February 26.
 
 In early March I started building [MoleUI](https://github.com/noah-qin/MoleUI) in SwiftUI. I wanted a few of Mole’s most useful features in a Mac window. I could see what was taking up disk space, preview a cleanup, and glance at CPU usage, memory, and network speed.
 
@@ -52,17 +52,17 @@ So [#532](https://github.com/tw93/Mole/pull/532) did something very simple. Take
 
 There’s a downside. Even if you just want to check memory usage, you have to wait that second too. A live display can show the numbers it already has on the first refresh. A command that prints one JSON document is done as soon as it prints. If you want to include network speed, you have to decide who’s going to do the waiting.
 
-## After I archived MoleUI
+## Two commands I use in MoleUI
 
-I added [JSON output for disk analysis](https://github.com/tw93/Mole/pull/533) too. MoleUI could use the results straight from Mole, which gave me one less directory scanner to maintain.
-
-When Mole got an official Mac app, I archived my unofficial one.
-
-Looking back at MoleUI now, the two lines I remember most are these.
+I added [JSON output for disk analysis](https://github.com/tw93/Mole/pull/533) too. Now MoleUI can use the results straight from Mole. That leaves me with one less directory scanner to maintain.
 
 ```sh
 mo status --json
 mo analyze --json
 ```
 
-I just wanted a few numbers to put in my window. That window’s closed now, and anyone writing a script can still use the commands.
+All I wanted was a few numbers to put in my window. Now anyone writing a script can use those same two commands.
+
+---
+
+**Update, December 20, 2026.** When Mole got its own Mac app, I archived MoleUI. That window’s closed now, but the two commands still work.
